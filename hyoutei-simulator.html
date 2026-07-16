@@ -30,8 +30,14 @@ h1 span { display:block; font-size: 11px; color:#94a3b8; font-weight:400; margin
 .result-line{ margin-top:10px; padding:8px 10px; background:rgba(255,255,255,0.04); border-radius:8px; font-size:12.5px; display:flex; flex-wrap:wrap; gap:10px 18px; }
 .result-line b{ color:#fff; }
 select, input[type=number], input[type=text]{ background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.18); color:#fff; border-radius:6px; padding:6px 8px; font-size:13px; font-family:inherit; }
+select option{ background:#1a3352; color:#e2e8f0; }
 .top-select{ padding:14px 16px; }
-.top-select select{ width:100%; padding:9px 10px; font-size:14px; }
+.wt-groups{ display:flex; flex-direction:column; gap:12px; }
+.wt-grp-label{ font-size:11px; color:#5eead4; font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+.wt-grid{ display:flex; flex-wrap:wrap; gap:8px; }
+.wt-btn{ background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:#e2e8f0; border-radius:8px; padding:8px 12px; font-size:13px; cursor:pointer; font-family:inherit; transition:all .15s; }
+.wt-btn:hover{ background:rgba(255,255,255,0.12); border-color:rgba(20,184,166,0.5); }
+.wt-btn.active{ background:#0d9488; border-color:#14b8a6; color:#fff; font-weight:700; }
 .radio-row{ display:flex; flex-wrap:wrap; gap:14px; margin:6px 0; font-size:12.5px; }
 .radio-row label{ display:flex; align-items:center; gap:5px; cursor:pointer; }
 .de-row{ margin-top:8px; font-size:12px; }
@@ -103,32 +109,33 @@ select, input[type=number], input[type=text]{ background:rgba(255,255,255,0.07);
 <script>
 /* ===================== работа種（工種）マスタ ===================== */
 const WORK_TYPES = [
-  {id:'concrete', name:'コンクリート構造物工事', dekigata:'generic', hinshitsu:'concrete', dekibae:'grp_csct'},
-  {id:'doko_mori', name:'土工事（盛土・築堤等）', dekigata:'generic', hinshitsu:'doko', dekibae:'moritsuchi'},
-  {id:'doko_kiri', name:'土工事（切土）', dekigata:'generic', hinshitsu:'doko', dekibae:'kiridoko'},
-  {id:'gogan', name:'護岸・根固・水制工事', dekigata:'generic', hinshitsu:'gogan', dekibae:'gogan'},
-  {id:'koukyo', name:'鋼橋工事', dekigata:'generic', hinshitsu:'koukyo', dekibae:'koukyo'},
-  {id:'sabo', name:'砂防構造物工事', dekigata:'generic', hinshitsu:'sabo', dekibae:'grp_csct'},
-  {id:'jisuberi', name:'地すべり防止工事（集水井工事含む）', dekigata:'generic', hinshitsu:'sabo', dekibae:'jisuberi'},
-  {id:'hoso', name:'舗装工事', dekigata:'generic', hinshitsu:'hoso', dekibae:'hoso'},
-  {id:'nomen', name:'法面工事', dekigata:'generic', hinshitsu:'nomen', dekibae:'nomen'},
-  {id:'kiso', name:'基礎工事及び地盤改良工事', dekigata:'generic', hinshitsu:'kiso', dekibae:'kiso'},
-  {id:'kaigan', name:'海岸工事', dekigata:'generic', hinshitsu:'kaigan', dekibae:'grp_csct'},
-  {id:'pcrc', name:'コンクリート橋上部工事（PC・RC）', dekigata:'generic', hinshitsu:'pcrc', dekibae:'pcrc'},
-  {id:'tosou', name:'塗装工事', dekigata:'generic', hinshitsu:'tosou', dekibae:'tosou'},
-  {id:'tunnel', name:'トンネル工事', dekigata:'generic', hinshitsu:'tunnel', dekibae:'grp_csct'},
-  {id:'shokusai', name:'植栽工事', dekigata:'generic', hinshitsu:'shokusai', dekibae:'shokusai'},
-  {id:'bougosaku', name:'防護柵（網）工事', dekigata:'generic', hinshitsu:'bougosaku', dekibae:'bougosaku'},
-  {id:'hyoushiki', name:'標識工事', dekigata:'generic', hinshitsu:'bougosaku', dekibae:'hyoushiki'},
-  {id:'kukakusen', name:'区画線工事', dekigata:'generic', hinshitsu:'bougosaku', dekibae:'kukakusen'},
-  {id:'densen', name:'電線共同溝工事', dekigata:'generic', hinshitsu:'densen', dekibae:'densen'},
-  {id:'iji', name:'維持工事（清掃・除草・付属物・除雪・応急処理等）', dekigata:'generic', hinshitsu:'iji', dekibae:'ijishuzen'},
-  {id:'shuzen', name:'修繕工事（橋脚補強・耐震補強・落橋防止等）', dekigata:'generic', hinshitsu:'shuzen', dekibae:'ijishuzen'},
-  {id:'mech', name:'機械設備工事', dekigata:'mech', hinshitsu:'mech', dekibae:'mech'},
-  {id:'elec', name:'電気設備工事', dekigata:'elec', hinshitsu:'elec', dekibae:'elec'},
-  {id:'tsushin', name:'通信設備工事・受変電設備工事', dekigata:'elec', hinshitsu:'tsushin', dekibae:'tsushin'},
-  {id:'other', name:'上記以外の工事又は合併工事', dekigata:'generic', hinshitsu:'other', dekibae:'other'},
+  {id:'concrete', name:'コンクリート構造物工事', cat:'土木一般', dekigata:'generic', hinshitsu:'concrete', dekibae:'grp_csct'},
+  {id:'doko_mori', name:'土工事（盛土・築堤等）', cat:'土木一般', dekigata:'generic', hinshitsu:'doko', dekibae:'moritsuchi'},
+  {id:'doko_kiri', name:'土工事（切土）', cat:'土木一般', dekigata:'generic', hinshitsu:'doko', dekibae:'kiridoko'},
+  {id:'gogan', name:'護岸・根固・水制工事', cat:'土木一般', dekigata:'generic', hinshitsu:'gogan', dekibae:'gogan'},
+  {id:'koukyo', name:'鋼橋工事', cat:'土木一般', dekigata:'generic', hinshitsu:'koukyo', dekibae:'koukyo'},
+  {id:'sabo', name:'砂防構造物工事', cat:'土木一般', dekigata:'generic', hinshitsu:'sabo', dekibae:'grp_csct'},
+  {id:'jisuberi', name:'地すべり防止工事（集水井工事含む）', cat:'土木一般', dekigata:'generic', hinshitsu:'sabo', dekibae:'jisuberi'},
+  {id:'hoso', name:'舗装工事', cat:'土木一般', dekigata:'generic', hinshitsu:'hoso', dekibae:'hoso'},
+  {id:'nomen', name:'法面工事', cat:'土木一般', dekigata:'generic', hinshitsu:'nomen', dekibae:'nomen'},
+  {id:'kiso', name:'基礎工事及び地盤改良工事', cat:'土木一般', dekigata:'generic', hinshitsu:'kiso', dekibae:'kiso'},
+  {id:'kaigan', name:'海岸工事', cat:'土木一般', dekigata:'generic', hinshitsu:'kaigan', dekibae:'grp_csct'},
+  {id:'pcrc', name:'コンクリート橋上部工事（PC・RC）', cat:'土木一般', dekigata:'generic', hinshitsu:'pcrc', dekibae:'pcrc'},
+  {id:'tosou', name:'塗装工事', cat:'土木一般', dekigata:'generic', hinshitsu:'tosou', dekibae:'tosou'},
+  {id:'tunnel', name:'トンネル工事', cat:'土木一般', dekigata:'generic', hinshitsu:'tunnel', dekibae:'grp_csct'},
+  {id:'shokusai', name:'植栽工事', cat:'付帯・美装工事', dekigata:'generic', hinshitsu:'shokusai', dekibae:'shokusai'},
+  {id:'bougosaku', name:'防護柵（網）工事', cat:'付帯・美装工事', dekigata:'generic', hinshitsu:'bougosaku', dekibae:'bougosaku'},
+  {id:'hyoushiki', name:'標識工事', cat:'付帯・美装工事', dekigata:'generic', hinshitsu:'bougosaku', dekibae:'hyoushiki'},
+  {id:'kukakusen', name:'区画線工事', cat:'付帯・美装工事', dekigata:'generic', hinshitsu:'bougosaku', dekibae:'kukakusen'},
+  {id:'densen', name:'電線共同溝工事', cat:'付帯・美装工事', dekigata:'generic', hinshitsu:'densen', dekibae:'densen'},
+  {id:'iji', name:'維持工事（清掃・除草・付属物・除雪・応急処理等）', cat:'維持・修繕工事', dekigata:'generic', hinshitsu:'iji', dekibae:'ijishuzen'},
+  {id:'shuzen', name:'修繕工事（橋脚補強・耐震補強・落橋防止等）', cat:'維持・修繕工事', dekigata:'generic', hinshitsu:'shuzen', dekibae:'ijishuzen'},
+  {id:'mech', name:'機械設備工事', cat:'設備工事', dekigata:'mech', hinshitsu:'mech', dekibae:'mech'},
+  {id:'elec', name:'電気設備工事', cat:'設備工事', dekigata:'elec', hinshitsu:'elec', dekibae:'elec'},
+  {id:'tsushin', name:'通信設備工事・受変電設備工事', cat:'設備工事', dekigata:'elec', hinshitsu:'tsushin', dekibae:'tsushin'},
+  {id:'other', name:'上記以外の工事又は合併工事', cat:'その他', dekigata:'generic', hinshitsu:'other', dekibae:'other'},
 ];
+let currentWorkTypeId = WORK_TYPES[0].id;
 
 /* ===================== 共通考査項目（工種に依存しない） ===================== */
 const COMMON = {
@@ -825,13 +832,21 @@ function fmt(n){ return (Math.round(n*10)/10).toFixed(1); }
 const main = document.getElementById('main');
 let html = '';
 
-// 工種選択
+// 工種選択（常時全表示のチップ形式）
+function buildWorkTypeSelectorHTML(){
+  const cats = [...new Set(WORK_TYPES.map(w=>w.cat))];
+  const groups = cats.map(cat=>{
+    const btns = WORK_TYPES.filter(w=>w.cat===cat).map(w=>
+      `<button type="button" class="wt-btn${w.id===currentWorkTypeId?' active':''}" data-wt="${w.id}" onclick="selectWorkType('${w.id}')">${w.name}</button>`
+    ).join('');
+    return `<div><div class="wt-grp-label">${cat}</div><div class="wt-grid">${btns}</div></div>`;
+  }).join('');
+  return `<div class="wt-groups">${groups}</div>`;
+}
 html += `<div class="card"><div class="top-select">
   <label style="font-size:13px;font-weight:700;color:#f1f5f9;">工事内容（工種）を選択してください</label>
-  <select id="workType" onchange="onWorkTypeChange()">
-    ${WORK_TYPES.map(w=>`<option value="${w.id}">${w.name}</option>`).join('')}
-  </select>
-  <div class="note">選択した工種に応じて「出来形」「品質」「出来ばえ」の評価対象項目が自動的に切り替わります。</div>
+  <div class="note" style="margin-bottom:10px;">選択した工種に応じて「出来形」「品質」「出来ばえ」の評価対象項目が自動的に切り替わります。</div>
+  <div id="workTypeSelector">${buildWorkTypeSelectorHTML()}</div>
 </div></div>`;
 
 function deSelectHTML(id){
@@ -1140,14 +1155,18 @@ const ELEC_SHUNIN_ITEMS = [
 ];
 
 function onWorkTypeChange(){
-  const id = document.getElementById('workType').value;
-  const wt = WORK_TYPES.find(w=>w.id===id);
+  const wt = WORK_TYPES.find(w=>w.id===currentWorkTypeId);
   renderDekigataShunin(wt);
   renderDekigataKensa(wt);
   renderHinshitsuShunin(wt);
   renderHinshitsuKensa(wt);
   renderDekibae(wt);
   recompute();
+}
+function selectWorkType(id){
+  currentWorkTypeId = id;
+  document.querySelectorAll('.wt-btn').forEach(b=>b.classList.toggle('active', b.dataset.wt===id));
+  onWorkTypeChange();
 }
 onWorkTypeChange();
 
@@ -1349,8 +1368,7 @@ function computeHourei(){
    トータル再計算
 ================================================================== */
 function recompute(){
-  const wtId = document.getElementById('workType').value;
-  const wt = WORK_TYPES.find(w=>w.id===wtId);
+  const wt = WORK_TYPES.find(w=>w.id===currentWorkTypeId);
 
   const p_taisei = computeCommon('taisei');
   const p_haichi = computeCommon('haichi');
