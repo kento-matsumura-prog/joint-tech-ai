@@ -1,0 +1,74 @@
+{
+  "projectName": "市立大塚台小学校職員室ほか空調設備改修電気設備工事",
+  "orderer": "横須賀市",
+  "contractDate": null,
+  "bidDate": null,
+  "priceMonth": null,
+  "priceMonthManual": false,
+  "offsetMonths": 2,
+  "sourceFile": "202603_市立大塚台小学校職員室ほか空調設備改修電気設備工事_工事費内訳書.pdf",
+  "note": "情報公開請求により入手した工事費内訳書。契約日・入札日の記載がPDF中に無いため採用単価年月は不明。判明次第、契約日を登録すれば自動計算される。",
+  "items": [
+    { "category": "電気設備工事 > 校長室・教職員室 > 配管配線", "name": "厚鋼電線管(溶融亜鉛メッキ仕上)", "spec": "G22(溶融亜鉛メッキ無塗装)", "quantity": 18, "unit": "m", "unitPrice": 5340, "amount": 96120, "note": "別紙 00-0001", "sourcePage": 16 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 配管配線", "name": "厚鋼電線管(溶融亜鉛メッキ仕上)", "spec": "G36(溶融亜鉛メッキ無塗装)", "quantity": 15, "unit": "m", "unitPrice": 8430, "amount": 126450, "note": "別紙 00-0001", "sourcePage": 16 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 配管配線", "name": "厚鋼電線管(溶融亜鉛メッキ仕上)", "spec": "G42(溶融亜鉛メッキ無塗装)", "quantity": 22, "unit": "m", "unitPrice": 11200, "amount": 246400, "note": "別紙 00-0001", "sourcePage": 16 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 配管配線", "name": "ねじなし電線管", "spec": "露出配管(塗装有) 63mm", "quantity": 1, "unit": "m", "unitPrice": 7200, "amount": 7200, "note": "別紙 00-0001", "sourcePage": 16 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 配管配線", "name": "600V耐燃性ポリエチレン絶縁電線(EM-IE)", "spec": "2.0mm2", "quantity": 18, "unit": "m", "unitPrice": 490, "amount": 8820, "note": "別紙 00-0001", "sourcePage": 16 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 配管配線", "name": "600V耐燃性ポリエチレン絶縁電線(EM-IE)", "spec": "5.5mm2", "quantity": 225, "unit": "m", "unitPrice": 670, "amount": 150750, "note": "別紙 00-0001", "sourcePage": 16 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 配管配線", "name": "600V耐燃性ポリエチレン絶縁電線(EM-IE)", "spec": "8mm2", "quantity": 15, "unit": "m", "unitPrice": 810, "amount": 12150, "note": "別紙 00-0001", "sourcePage": 16 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 配管配線", "name": "600V耐燃性ポリエチレン絶縁電線(EM-IE)", "spec": "14mm2", "quantity": 233, "unit": "m", "unitPrice": 1120, "amount": 260960, "note": "別紙 00-0001", "sourcePage": 16 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 配管配線", "name": "600V耐燃性ポリエチレン絶縁電線(EM-IE)", "spec": "60mm2", "quantity": 66, "unit": "m", "unitPrice": 3050, "amount": 201300, "note": "別紙 00-0001", "sourcePage": 16 },
+
+    { "category": "電気設備工事 > 校長室・教職員室 > EM-CETケーブル", "name": "EM-CETケーブル", "spec": "60mm2 管内", "quantity": 4, "unit": "m", "unitPrice": 8230, "amount": 32920, "note": "別紙 00-0002", "sourcePage": 17 },
+    { "category": "電気設備工事 > 校長室・教職員室 > EM-CETケーブル", "name": "EM-CETケーブル", "spec": "60mm2 ラック", "quantity": 173, "unit": "m", "unitPrice": 8980, "amount": 1553540, "note": "別紙 00-0002", "sourcePage": 17 },
+    { "category": "電気設備工事 > 校長室・教職員室 > EM-CETケーブル", "name": "EM-CETケーブル", "spec": "60mm2 ピット・天井", "quantity": 34, "unit": "m", "unitPrice": 7480, "amount": 254320, "note": "別紙 00-0002", "sourcePage": 17 },
+    { "category": "電気設備工事 > 校長室・教職員室 > EM-EEFケーブル", "name": "600V耐燃性ポリエチレンシースケーブル平形(EM-EEF)", "spec": "2.0mm-3C ピット・天井", "quantity": 19, "unit": "m", "unitPrice": 900, "amount": 17100, "note": "別紙 00-0003", "sourcePage": 17 },
+
+    { "category": "電気設備工事 > 校長室・教職員室 > ボックス類", "name": "プルボックス", "spec": "鋼製 450角×450d 塗装あり ET付", "quantity": 1, "unit": "個", "unitPrice": 43200, "amount": 43200, "note": "別紙 00-0004", "sourcePage": 18 },
+    { "category": "電気設備工事 > 校長室・教職員室 > ボックス類", "name": "プルボックス", "spec": "SUS製 200角×200d ET付", "quantity": 1, "unit": "個", "unitPrice": 27400, "amount": 27400, "note": "別紙 00-0004", "sourcePage": 18 },
+    { "category": "電気設備工事 > 校長室・教職員室 > ボックス類", "name": "プルボックス", "spec": "SUS製 300角×300d ET付", "quantity": 1, "unit": "個", "unitPrice": 53500, "amount": 53500, "note": "別紙 00-0004", "sourcePage": 18 },
+    { "category": "電気設備工事 > 校長室・教職員室 > ボックス類", "name": "プルボックス", "spec": "SUS製 500角×500d ET付", "quantity": 2, "unit": "個", "unitPrice": 134000, "amount": 268000, "note": "別紙 00-0004", "sourcePage": 18 },
+
+    { "category": "電気設備工事 > 校長室・教職員室 > 機器結線費", "name": "電動機結線", "spec": "直入始動方式", "quantity": 5, "unit": "台", "unitPrice": 7860, "amount": 39300, "note": "別紙 00-0005", "sourcePage": 18 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 機器結線費", "name": "二種金属製可とう電線管(電動機等接続)", "spec": "24mm ビニル被覆有・防水", "quantity": 5, "unit": "か所", "unitPrice": 2650, "amount": 13250, "note": "別紙 00-0005", "sourcePage": 18 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 貫通処理", "name": "金属短管貫通処理(3P)", "spec": "壁・床共用", "quantity": 1, "unit": "か所", "unitPrice": 8500, "amount": 8500, "note": "別紙 00-0006", "sourcePage": 18 },
+
+    { "category": "電気設備工事 > 校長室・教職員室 > 電灯・動力分電盤", "name": "動力分電盤", "spec": "P-1A", "quantity": 1, "unit": "面", "unitPrice": 353000, "amount": 353000, "note": "別紙 00-0007", "sourcePage": 19 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 天井点検口", "name": "天井点検口", "spec": "600×600程度", "quantity": 1, "unit": "個", "unitPrice": 16700, "amount": 16700, "note": "別紙 00-0008", "sourcePage": 19 },
+
+    { "category": "電気設備工事 > 校長室・教職員室 > 撤去費", "name": "厚鋼電線管撤去", "spec": "G22 再使用しない", "quantity": 34, "unit": "m", "unitPrice": 610, "amount": 20740, "note": "別紙 00-0009", "sourcePage": 20 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 撤去費", "name": "600V絶縁電線撤去", "spec": "3.5mm2×1本 再使用しない", "quantity": 34, "unit": "m", "unitPrice": 80, "amount": 2720, "note": "別紙 00-0009", "sourcePage": 20 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 撤去費", "name": "CV,CVTケーブル撤去", "spec": "3.5mm2-3C", "quantity": 34, "unit": "m", "unitPrice": 160, "amount": 5440, "note": "別紙 00-0009", "sourcePage": 20 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 撤去費", "name": "600V絶縁ケーブル撤去", "spec": "2.0mm-3C ピット・天井 再使用しない", "quantity": 69, "unit": "m", "unitPrice": 130, "amount": 8970, "note": "別紙 00-0009", "sourcePage": 20 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 撤去費", "name": "運搬費", "spec": "産廃運搬距離25km 2tダンプ車使用(給食室分含む)", "quantity": 1, "unit": "回", "unitPrice": 25500, "amount": 25500, "note": "別紙 00-0009", "sourcePage": 20 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 撤去費", "name": "運搬費", "spec": "産廃運搬距離25km 2tダンプ車使用", "quantity": 1, "unit": "回", "unitPrice": 25500, "amount": 25500, "note": "別紙 00-0009", "sourcePage": 20 },
+
+    { "category": "電気設備工事 > 校長室・教職員室 > 処分費(発生材処理)", "name": "処分費", "spec": "プラスチック", "quantity": 21, "unit": "kg", "unitPrice": 12, "amount": 252, "note": "別紙 00-0010", "sourcePage": 21 },
+    { "category": "電気設備工事 > 校長室・教職員室 > 処分費(発生材処理)", "name": "処分費", "spec": "アスベスト", "quantity": 1, "unit": "kg", "unitPrice": 29, "amount": 29, "note": "別紙 00-0010", "sourcePage": 21 },
+
+    { "category": "電気設備工事 > 給食室 > 配管配線", "name": "600V耐燃性ポリエチレン絶縁電線(EM-IE)", "spec": "3.5mm2", "quantity": 15, "unit": "m", "unitPrice": 510, "amount": 7650, "note": "別紙 00-0011", "sourcePage": 22 },
+    { "category": "電気設備工事 > 給食室 > EM-CEケーブル", "name": "EM-CEケーブル", "spec": "3.5mm2-3C 管内", "quantity": 15, "unit": "m", "unitPrice": 1390, "amount": 20850, "note": "別紙 00-0012", "sourcePage": 22 },
+
+    { "category": "電気設備工事 > 給食室 > 機器結線費", "name": "電動機結線", "spec": "直入始動方式", "quantity": 1, "unit": "台", "unitPrice": 7860, "amount": 7860, "note": "別紙 00-0013", "sourcePage": 22 },
+    { "category": "電気設備工事 > 給食室 > 機器結線費", "name": "二種金属製可とう電線管(電動機等接続)", "spec": "24mm ビニル被覆有・防水", "quantity": 1, "unit": "か所", "unitPrice": 2650, "amount": 2650, "note": "別紙 00-0013", "sourcePage": 22 },
+
+    { "category": "電気設備工事 > 給食室 > 取外し", "name": "EEFケーブル取外し", "spec": "2.0-3C 空調室内機用", "quantity": 6, "unit": "m", "unitPrice": 260, "amount": 1560, "note": "別紙 00-0014", "sourcePage": 23 },
+    { "category": "電気設備工事 > 給食室 > 取外し", "name": "HF蛍光灯器具取外し", "spec": "露出形 FHF32W×2 再使用する", "quantity": 2, "unit": "個", "unitPrice": 3310, "amount": 6620, "note": "別紙 00-0014", "sourcePage": 23 },
+    { "category": "電気設備工事 > 給食室 > 取外し", "name": "スポット型感知器取外し", "spec": "定温式", "quantity": 1, "unit": "個", "unitPrice": 2010, "amount": 2010, "note": "別紙 00-0014", "sourcePage": 23 },
+    { "category": "電気設備工事 > 給食室 > 取外し", "name": "CETケーブル取外し", "spec": "22sq 消毒保管機用", "quantity": 6, "unit": "m", "unitPrice": 720, "amount": 4320, "note": "別紙 00-0014", "sourcePage": 23 },
+
+    { "category": "電気設備工事 > 給食室 > 再取付", "name": "EEFケーブル再取付", "spec": "2.0-3C 空調室内機用", "quantity": 6, "unit": "m", "unitPrice": 780, "amount": 4680, "note": "別紙 00-0015", "sourcePage": 23 },
+    { "category": "電気設備工事 > 給食室 > 再取付", "name": "HF蛍光灯器具再取付(施工費)", "spec": "露出形 FHF32W×2", "quantity": 2, "unit": "個", "unitPrice": 10200, "amount": 20400, "note": "別紙 00-0015", "sourcePage": 23 },
+    { "category": "電気設備工事 > 給食室 > 再取付", "name": "スポット型感知器再取付", "spec": "定温式", "quantity": 1, "unit": "個", "unitPrice": 6020, "amount": 6020, "note": "別紙 00-0015", "sourcePage": 23 },
+    { "category": "電気設備工事 > 給食室 > 再取付", "name": "CETケーブル再取付", "spec": "22sq 消毒保管機用", "quantity": 6, "unit": "m", "unitPrice": 2160, "amount": 12960, "note": "別紙 00-0015", "sourcePage": 23 },
+
+    { "category": "電気設備工事 > 給食室 > 火災報知器", "name": "火災報知立会検査", "spec": "P型1級", "quantity": 1, "unit": "1工事", "unitPrice": 141000, "amount": 141000, "note": "別紙 00-0016", "sourcePage": 24 },
+
+    { "category": "電気設備工事 > 給食室 > 撤去費", "name": "600V絶縁電線撤去", "spec": "3.5mm2×1本 再使用しない", "quantity": 15, "unit": "m", "unitPrice": 80, "amount": 1200, "note": "別紙 00-0017", "sourcePage": 24 },
+    { "category": "電気設備工事 > 給食室 > 撤去費", "name": "CV,CVTケーブル撤去", "spec": "3.5mm2-3C", "quantity": 15, "unit": "m", "unitPrice": 160, "amount": 2400, "note": "別紙 00-0017", "sourcePage": 24 },
+
+    { "category": "電気設備工事 > 給食室 > 処分費(発生材処理)", "name": "処分費", "spec": "プラスチック", "quantity": 4, "unit": "kg", "unitPrice": 12, "amount": 48, "note": "別紙 00-0018", "sourcePage": 25 },
+
+    { "category": "換価格充当品 > 校長室・教職員室", "name": "処分費(換価格充当品)", "spec": "鉄A", "quantity": 46, "unit": "kg", "unitPrice": -32, "amount": -1472, "note": "別紙 00-0020", "sourcePage": 29 }
+  ]
+}

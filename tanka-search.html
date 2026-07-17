@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>採用単価検索ツール | joint tech AI</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Yu Gothic', 'Noto Sans JP', sans-serif; background: #0f2035; color: #fff; min-height: 100vh; }
+header { background: #1a3352; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(13,148,136,0.3); flex-wrap: wrap; gap: 10px; }
+.logo { font-size: 17px; font-weight: 700; color: #14b8a6; }
+.logo span { font-size: 11px; color: #94a3b8; display: block; font-weight: 400; margin-top: 2px; }
+.navlink { color: #94a3b8; font-size: 12.5px; text-decoration: none; padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); }
+.navlink:hover { color: #fff; border-color: #0d9488; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 20px; }
+
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tab { padding: 9px 18px; border-radius: 9px 9px 0 0; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-bottom: none; cursor: pointer; font-size: 13.5px; color: #94a3b8; font-weight: 600; }
+.tab.active { background: #1a3352; color: #14b8a6; border-color: rgba(13,148,136,0.4); }
+.panel { display: none; background: #1a3352; border: 1px solid rgba(13,148,136,0.15); border-radius: 0 10px 10px 10px; padding: 20px; }
+.panel.active { display: block; }
+
+.field-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+label { font-size: 12px; color: #94a3b8; display: block; margin-bottom: 5px; }
+input[type=text], input[type=date], input[type=number], input[type=password], textarea, select {
+  width: 100%; padding: 9px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px; color: #fff; font-size: 13.5px; font-family: inherit;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: #0d9488; }
+.field { flex: 1; min-width: 180px; }
+.field-sm { flex: 0 0 140px; }
+
+.btn { padding: 9px 18px; border-radius: 8px; border: none; cursor: pointer; font-size: 13px; font-weight: 700; font-family: inherit; transition: all .2s; }
+.btn-teal { background: #0d9488; color: #fff; }
+.btn-teal:hover { background: #14b8a6; }
+.btn-ghost { background: rgba(255,255,255,0.06); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.15); }
+.btn-ghost:hover { border-color: #0d9488; color: #fff; }
+.btn-danger { background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+
+.search-box { display: flex; gap: 10px; margin-bottom: 16px; }
+.search-box input { font-size: 15px; padding: 12px 16px; }
+
+.hint { font-size: 11.5px; color: #64748b; margin: 6px 0 14px; line-height: 1.7; }
+.count-line { font-size: 12.5px; color: #94a3b8; margin-bottom: 10px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead th { text-align: left; padding: 8px 10px; background: rgba(255,255,255,0.05); color: #64748b; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; position: sticky; top: 0; }
+tbody td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; }
+tbody tr:hover { background: rgba(13,148,136,0.06); }
+.tbl-wrap { max-height: 62vh; overflow: auto; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; }
+.pm-badge { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; background: rgba(245,158,11,0.15); color: #f59e0b; white-space: nowrap; }
+.pm-badge.unknown { background: rgba(148,163,184,0.15); color: #94a3b8; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.muted { color: #64748b; }
+.proj-name { color: #cbd5e1; font-size: 11.5px; }
+
+.item-table th, .item-table td { padding: 6px 8px; }
+.item-table input { padding: 6px 8px; font-size: 12.5px; }
+.item-row-actions { text-align: center; width: 36px; }
+
+.section-title { font-size: 13px; font-weight: 700; color: #14b8a6; margin: 18px 0 8px; }
+.status-msg { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 12.5px; }
+.status-ok { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: #6ee7b7; }
+.status-err { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🔎 採用単価検索ツール
+    <span>公共工事 情報公開請求資料ベース ／ joint tech AI</span>
+  </div>
+  <a class="navlink" href="index.html">← AIエージェントへ戻る</a>
+</header>
+
+<div class="wrap">
+  <div class="section-title">API接続設定</div>
+  <div class="field-row">
+    <div class="field">
+      <label>API Base URL（Cloudflare WorkerのデプロイURL）</label>
+      <input type="text" id="apiBase" placeholder="https://tanka-search-api.xxxx.workers.dev">
+    </div>
+    <div class="field field-sm">
+      <label>管理者トークン（登録・修正用）</label>
+      <input type="password" id="adminToken" placeholder="任意（登録時のみ必要）">
+    </div>
+    <div style="align-self:flex-end;">
+      <button class="btn btn-ghost" onclick="saveConfig()">保存</button>
+    </div>
+  </div>
+  <div class="hint">
+    ※ このページはCloudflare Worker（KVデータベース）にAPI経由でアクセスする単価検索ツールです。<br>
+    ※ 先に <code>worker/</code> をデプロイし、発行されたURLを上に入力してください（詳細はREADME参照）。<br>
+    ※ 「採用単価の年月」は資料に契約日の記載がない場合が多いため、<b>契約日の前々月</b>を初期値として自動計算します（登録画面で個別に上書き可能）。
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="search" onclick="switchTab('search')">単価検索</div>
+    <div class="tab" data-tab="register" onclick="switchTab('register')">資料データ登録</div>
+    <div class="tab" data-tab="projects" onclick="switchTab('projects')">登録済み工事一覧</div>
+  </div>
+
+  <div class="panel active" id="panel-search">
+    <div class="search-box">
+      <input type="text" id="searchQuery" placeholder="材料名・規格で検索（例：CETケーブル、電線管、プルボックス）" onkeydown="if(event.key==='Enter')runSearch()">
+      <button class="btn btn-teal" onclick="runSearch()">検索</button>
+    </div>
+    <div class="count-line" id="searchCount"></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>採用単価年月</th>
+            <th>名称</th>
+            <th>規格・摘要</th>
+            <th class="num">数量</th>
+            <th>単位</th>
+            <th class="num">単価</th>
+            <th class="num">金額</th>
+            <th>工事名／発注者</th>
+            <th>契約日</th>
+            <th>備考</th>
+          </tr>
+        </thead>
+        <tbody id="searchResults"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-register">
+    <div class="grid2">
+      <div>
+        <div class="section-title">工事情報</div>
+        <div class="field-row">
+          <div class="field"><label>工事名 *</label><input type="text" id="r_projectName" placeholder="例：市立〇〇小学校ほか空調設備改修電気設備工事"></div>
+        </div>
+        <div class="field-row">
+          <div class="field field-sm"><label>発注者（自治体等）</label><input type="text" id="r_orderer" placeholder="例：横須賀市"></div>
+          <div class="field field-sm"><label>契約日</label><input type="date" id="r_contractDate"></div>
+          <div class="field field-sm"><label>入札日</label><input type="date" id="r_bidDate"></div>
+        </div>
+        <div class="field-row">
+          <div class="field field-sm">
+            <label>年月算出オフセット（契約日の何ヶ月前）</label>
+            <input type="number" id="r_offsetMonths" value="2" min="0" max="12">
+          </div>
+          <div class="field field-sm" style="display:flex; align-items:flex-end; gap:6px;">
+            <label style="display:flex; align-items:center; gap:6px; margin:0;">
+              <input type="checkbox" id="r_manualToggle" style="width:auto;" onchange="toggleManualMonth()"> 年月を手動指定
+            </label>
+          </div>
+          <div class="field field-sm" id="r_manualMonthWrap" style="display:none;">
+            <label>採用単価年月（YYYY-MM）</label>
+            <input type="text" id="r_priceMonth" placeholder="例：2026-06">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>ソースファイル名（メモ）</label><input type="text" id="r_sourceFile" placeholder="例：202603_〇〇工事_内訳書.pdf"></div>
+        </div>
+        <div id="r_computedPreview" class="hint"></div>
+      </div>
+
+      <div>
+        <div class="section-title">明細行データ</div>
+        <div class="hint">
+          Excel等から「名称&#9;規格&#9;数量&#9;単位&#9;単価&#9;金額&#9;備考」の順でコピーし、下の欄に貼り付けて「貼り付けを反映」を押すと自動で行が追加されます（タブ区切り／カンマ区切り対応）。
+        </div>
+        <textarea id="pasteArea" rows="4" placeholder="厚鋼電線管	G22	18	m	5340	96120	別紙00-0001"></textarea>
+        <div style="margin-top:8px;"><button class="btn btn-ghost" onclick="applyPaste()">貼り付けを反映</button></div>
+      </div>
+    </div>
+
+    <div class="section-title">明細行（1行1品目）</div>
+    <div class="tbl-wrap" style="max-height:40vh;">
+      <table class="item-table">
+        <thead>
+          <tr><th>名称</th><th>規格・摘要</th><th class="num">数量</th><th>単位</th><th class="num">単価</th><th class="num">金額</th><th>備考</th><th></th></tr>
+        </thead>
+        <tbody id="itemRows"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:10px; display:flex; gap:10px;">
+      <button class="btn btn-ghost" onclick="addItemRow()">＋ 行を追加</button>
+      <button class="btn btn-teal" onclick="submitProject()">この工事のデータを登録</button>
+    </div>
+    <div id="registerStatus"></div>
+  </div>
+
+  <div class="panel" id="panel-projects">
+    <div class="count-line" id="projCount"></div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>採用単価年月</th><th>工事名</th><th>発注者</th><th>契約日</th><th>入札日</th><th class="num">品目数</th><th>登録日</th><th></th></tr>
+        </thead>
+        <tbody id="projectRows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+function cfg() {
+  return {
+    base: (localStorage.getItem('tanka_api_base') || '').replace(/\/$/, ''),
+    token: localStorage.getItem('tanka_admin_token') || '',
+  };
+}
+function loadConfig() {
+  document.getElementById('apiBase').value = localStorage.getItem('tanka_api_base') || '';
+  document.getElementById('adminToken').value = localStorage.getItem('tanka_admin_token') || '';
+}
+function saveConfig() {
+  localStorage.setItem('tanka_api_base', document.getElementById('apiBase').value.trim());
+  localStorage.setItem('tanka_admin_token', document.getElementById('adminToken').value.trim());
+  alert('保存しました');
+}
+loadConfig();
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  if (name === 'projects') loadProjects();
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function fmtNum(n) {
+  if (n === null || n === undefined || n === '') return '';
+  return Number(n).toLocaleString('ja-JP');
+}
+
+async function apiFetch(path, options = {}) {
+  const { base, token } = cfg();
+  if (!base) throw new Error('API Base URLを設定してください');
+  const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+  if (token) headers['X-Admin-Token'] = token;
+  const res = await fetch(base + path, Object.assign({}, options, { headers }));
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || ('APIエラー ' + res.status));
+  return data;
+}
+
+async function runSearch() {
+  const q = document.getElementById('searchQuery').value.trim();
+  const resultsEl = document.getElementById('searchResults');
+  const countEl = document.getElementById('searchCount');
+  countEl.textContent = '検索中...';
+  resultsEl.innerHTML = '';
+  try {
+    const data = await apiFetch('/api/search?q=' + encodeURIComponent(q));
+    countEl.textContent = `${data.count} 件ヒット`;
+    resultsEl.innerHTML = data.results.map(r => `
+      <tr>
+        <td><span class="pm-badge ${r.priceMonth ? '' : 'unknown'}">${esc(r.priceMonthLabel)}</span></td>
+        <td>${esc(r.name)}</td>
+        <td class="muted">${esc(r.spec || '')}</td>
+        <td class="num">${fmtNum(r.quantity)}</td>
+        <td>${esc(r.unit || '')}</td>
+        <td class="num">${fmtNum(r.unitPrice)}</td>
+        <td class="num">${fmtNum(r.amount)}</td>
+        <td><div class="proj-name">${esc(r.projectName)}</div><div class="muted">${esc(r.orderer || '')}</div></td>
+        <td class="muted">${esc(r.contractDate || '不明')}</td>
+        <td class="muted">${esc(r.note || '')}</td>
+      </tr>`).join('');
+  } catch (e) {
+    countEl.textContent = '';
+    resultsEl.innerHTML = `<tr><td colspan="10"><div class="status-msg status-err">${esc(e.message)}</div></td></tr>`;
+  }
+}
+
+async function loadProjects() {
+  const rowsEl = document.getElementById('projectRows');
+  const countEl = document.getElementById('projCount');
+  countEl.textContent = '読込中...';
+  rowsEl.innerHTML = '';
+  try {
+    const data = await apiFetch('/api/projects');
+    countEl.textContent = `${data.count} 件の工事`;
+    rowsEl.innerHTML = data.projects.map(p => `
+      <tr>
+        <td><span class="pm-badge ${p.priceMonth ? '' : 'unknown'}">${esc(p.priceMonthLabel)}</span></td>
+        <td>${esc(p.projectName)}</td>
+        <td class="muted">${esc(p.orderer || '')}</td>
+        <td class="muted">${esc(p.contractDate || '不明')}</td>
+        <td class="muted">${esc(p.bidDate || '不明')}</td>
+        <td class="num">${p.itemCount}</td>
+        <td class="muted">${esc(p.registeredAt || '')}</td>
+        <td><button class="btn btn-danger" style="padding:4px 10px;font-size:11px;" onclick="deleteProject('${p.id}')">削除</button></td>
+      </tr>`).join('');
+  } catch (e) {
+    countEl.textContent = '';
+    rowsEl.innerHTML = `<tr><td colspan="8"><div class="status-msg status-err">${esc(e.message)}</div></td></tr>`;
+  }
+}
+
+async function deleteProject(id) {
+  if (!confirm('この工事のデータを削除しますか？')) return;
+  try {
+    await apiFetch('/api/projects/' + id, { method: 'DELETE' });
+    loadProjects();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+// ---- 登録フォーム ----
+function toggleManualMonth() {
+  const on = document.getElementById('r_manualToggle').checked;
+  document.getElementById('r_manualMonthWrap').style.display = on ? 'block' : 'none';
+  updatePreview();
+}
+function updatePreview() {
+  const preview = document.getElementById('r_computedPreview');
+  if (document.getElementById('r_manualToggle').checked) {
+    preview.textContent = '手動指定モードです。「採用単価年月」欄の値がそのまま使われます。';
+    return;
+  }
+  const base = document.getElementById('r_contractDate').value || document.getElementById('r_bidDate').value;
+  const offset = parseInt(document.getElementById('r_offsetMonths').value || '2', 10);
+  if (!base) {
+    preview.textContent = '契約日・入札日とも未入力のため、採用単価年月は「不明」として登録されます。';
+    return;
+  }
+  const [y, m] = base.split('-').map(Number);
+  const d = new Date(Date.UTC(y, m - 1, 1));
+  d.setUTCMonth(d.getUTCMonth() - offset);
+  const yy = d.getUTCFullYear(), mm = d.getUTCMonth() + 1;
+  const reiwa = yy - 2018;
+  preview.textContent = `自動算出結果 → ${yy}-${String(mm).padStart(2,'0')}（R${reiwa}.${mm}月単価）`;
+}
+document.getElementById('r_contractDate').addEventListener('input', updatePreview);
+document.getElementById('r_bidDate').addEventListener('input', updatePreview);
+document.getElementById('r_offsetMonths').addEventListener('input', updatePreview);
+document.getElementById('r_priceMonth').addEventListener('input', updatePreview);
+
+function addItemRow(vals = {}) {
+  const tbody = document.getElementById('itemRows');
+  const tr = document.createElement('tr');
+  const f = (key, type='text') => `<input type="${type}" data-k="${key}" value="${esc(vals[key] ?? '')}">`;
+  tr.innerHTML = `
+    <td>${f('name')}</td>
+    <td>${f('spec')}</td>
+    <td>${f('quantity','number')}</td>
+    <td>${f('unit')}</td>
+    <td>${f('unitPrice','number')}</td>
+    <td>${f('amount','number')}</td>
+    <td>${f('note')}</td>
+    <td class="item-row-actions"><button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" onclick="this.closest('tr').remove()">×</button></td>`;
+  tbody.appendChild(tr);
+}
+for (let i = 0; i < 3; i++) addItemRow();
+
+function applyPaste() {
+  const text = document.getElementById('pasteArea').value.trim();
+  if (!text) return;
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
+  for (const line of lines) {
+    const cells = line.includes('\t') ? line.split('\t') : line.split(',');
+    const [name, spec, quantity, unit, unitPrice, amount, note] = cells.map(c => (c || '').trim());
+    addItemRow({ name, spec, quantity, unit, unitPrice, amount, note });
+  }
+  document.getElementById('pasteArea').value = '';
+}
+
+function collectItems() {
+  const rows = document.querySelectorAll('#itemRows tr');
+  const items = [];
+  rows.forEach(row => {
+    const get = k => row.querySelector(`[data-k="${k}"]`).value.trim();
+    const name = get('name');
+    if (!name) return;
+    items.push({
+      name,
+      spec: get('spec'),
+      quantity: get('quantity') ? Number(get('quantity')) : null,
+      unit: get('unit'),
+      unitPrice: get('unitPrice') ? Number(get('unitPrice')) : null,
+      amount: get('amount') ? Number(get('amount')) : null,
+      note: get('note'),
+    });
+  });
+  return items;
+}
+
+async function submitProject() {
+  const statusEl = document.getElementById('registerStatus');
+  statusEl.innerHTML = '';
+  const projectName = document.getElementById('r_projectName').value.trim();
+  if (!projectName) { statusEl.innerHTML = `<div class="status-msg status-err">工事名を入力してください</div>`; return; }
+  const items = collectItems();
+  if (items.length === 0) { statusEl.innerHTML = `<div class="status-msg status-err">明細行を1件以上入力してください</div>`; return; }
+
+  const manual = document.getElementById('r_manualToggle').checked;
+  const body = {
+    projectName,
+    orderer: document.getElementById('r_orderer').value.trim() || null,
+    contractDate: document.getElementById('r_contractDate').value || null,
+    bidDate: document.getElementById('r_bidDate').value || null,
+    offsetMonths: parseInt(document.getElementById('r_offsetMonths').value || '2', 10),
+    priceMonthManual: manual,
+    priceMonth: manual ? (document.getElementById('r_priceMonth').value.trim() || null) : null,
+    sourceFile: document.getElementById('r_sourceFile').value.trim() || null,
+    items,
+  };
+
+  try {
+    await apiFetch('/api/projects', { method: 'POST', body: JSON.stringify(body) });
+    statusEl.innerHTML = `<div class="status-msg status-ok">登録しました。「単価検索」タブから検索できます。</div>`;
+  } catch (e) {
+    statusEl.innerHTML = `<div class="status-msg status-err">${esc(e.message)}</div>`;
+  }
+}
+
+updatePreview();
+</script>
+</body>
+</html>

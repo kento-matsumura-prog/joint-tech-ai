@@ -1,0 +1,11 @@
+name = "tanka-search-api"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# `wrangler kv namespace create TANKA_KV` で作成した id に置き換えてください。
+kv_namespaces = [
+  { binding = "TANKA_KV", id = "REPLACE_WITH_KV_NAMESPACE_ID" }
+]
+
+# 書き込み系API（登録・修正・削除）の認証トークン。
+# デプロイ後に `wrangler secret put ADMIN_TOKEN` で設定してください。
